@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A plain shortlist of digital guides and plans for off-grid water projects, small energy builds, and home woodworking. Affiliate links disclosed.">
+  <title>The Off-Grid Workbench — Digital Guides &amp; Plans</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f3ead6;
+      --paper-deep: #e8dcc2;
+      --card: #fffaf0;
+      --ink: #1c2416;
+      --ink-soft: #3d4636;
+      --forest: #2a4030;
+      --forest-deep: #1a2c20;
+      --rule: #cbb992;
+      --rust: #9a3f1b;
+      --rust-hover: #7c3014;
+      --pending: #6a5a2a;
+      --ok: #2a4030;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at top, #f7f1e3 0%, var(--paper) 55%, var(--paper-deep) 100%);
+      font-family: "Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.65;
+    }
+    .skip {
+      position: absolute;
+      left: -999px;
+      top: 0;
+    }
+    .skip:focus {
+      left: 12px;
+      top: 12px;
+      background: #fff;
+      padding: 8px 12px;
+      z-index: 10;
+    }
+    .wrap {
+      width: min(760px, calc(100% - 2rem));
+      margin: 0 auto;
+    }
+    header.hero {
+      padding: 2.4rem 0 1.4rem;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin-bottom: 1.4rem;
+      color: var(--forest);
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-size: 0.72rem;
+    }
+    .mark {
+      display: inline-grid;
+      place-items: center;
+      width: 2rem;
+      height: 2rem;
+      border: 1.5px solid var(--forest);
+      border-radius: 50%;
+      font-family: Fraunces, Georgia, serif;
+      font-weight: 700;
+      letter-spacing: 0;
+      font-size: 0.85rem;
+    }
+    h1 {
+      font-family: Fraunces, Georgia, "Times New Roman", serif;
+      font-size: clamp(2.15rem, 6vw, 3.35rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.8rem;
+      color: var(--forest-deep);
+    }
+    .lede {
+      margin: 0;
+      max-width: 38rem;
+      color: var(--ink-soft);
+      font-size: 1.12rem;
+    }
+    .disclosure {
+      margin: 1.5rem 0 2rem;
+      padding: 1rem 1.1rem;
+      background: #fff;
+      border: 1px solid var(--rule);
+      border-left: 5px solid var(--forest);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+    }
+    .disclosure strong {
+      color: var(--forest-deep);
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.3rem;
+    }
+    .toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin: 0 0 2rem;
+      padding: 0;
+      list-style: none;
+    }
+    .toc a {
+      display: inline-block;
+      padding: 0.28rem 0.7rem;
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      color: var(--forest);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      background: rgba(255,250,240,0.7);
+    }
+    .toc a:hover { background: #fff; border-color: var(--forest); }
+    article.offer {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.35rem 1.4rem;
+      margin: 0 0 1.15rem;
+      box-shadow: 0 1px 0 rgba(28,36,22,0.04);
+    }
+    article.offer.pending {
+      background: repeating-linear-gradient(
+        -45deg,
+        #fbf6ea,
+        #fbf6ea 12px,
+        #f3ead4 12px,
+        #f3ead4 13px
+      );
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem 0.7rem;
+      margin-bottom: 0.45rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--forest);
+    }
+    .num {
+      font-family: Fraunces, Georgia, serif;
+      letter-spacing: 0;
+      font-size: 0.95rem;
+    }
+    .pill {
+      display: inline-block;
+      padding: 0.12rem 0.5rem;
+      border-radius: 999px;
+      border: 1px solid var(--rule);
+      background: #fff;
+      font-weight: 600;
+    }
+    .pill.warn {
+      border-color: #c4a24a;
+      color: var(--pending);
+      background: #fff6d8;
+    }
+    h2 {
+      font-family: Fraunces, Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 0 0 0.55rem;
+      color: var(--forest-deep);
+    }
+    article.offer p {
+      margin: 0 0 1rem;
+      color: var(--ink-soft);
+    }
+    .cta {
+      display: inline-block;
+      background: var(--rust);
+      color: #fffaf0;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.98rem;
+      padding: 0.72rem 1.15rem;
+      border-radius: 8px;
+      letter-spacing: 0.01em;
+    }
+    .cta:hover { background: var(--rust-hover); }
+    .cta:focus-visible {
+      outline: 3px solid var(--forest);
+      outline-offset: 2px;
+    }
+    .note {
+      margin: 0.7rem 0 0;
+      font-size: 0.88rem;
+      color: #5a5346;
+    }
+    footer {
+      margin: 2.4rem 0 0;
+      padding: 1.5rem 0 2.6rem;
+      border-top: 1px solid var(--rule);
+      color: var(--ink-soft);
+      font-size: 0.92rem;
+    }
+    footer p { margin: 0 0 0.7rem; }
+    footer a { color: var(--forest); }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="wrap">
+    <header class="hero">
+      <div class="brand-row">
+        <span class="mark" aria-hidden="true">W</span>
+        Off-grid &amp; preparedness toolkit
+      </div>
+      <h1>The Off-Grid Workbench</h1>
+      <p class="lede">A short, plain list of digital guides and project plans — homemade water collectors, a small energy build, and a woodworking plan library. These are downloads and instructions, not shipped hardware.</p>
+    </header>
+
+    <aside class="disclosure" role="note">
+      <strong>Affiliate disclosure</strong>
+      This page contains ClickBank affiliate links. If you buy through a link here, I may earn a commission at no extra cost to you. I am not the product vendor, and this page is not an official vendor site. Please read each vendor’s sales page, pricing, and refund terms before you purchase. I do not guarantee results, savings, or performance.
+    </aside>
+
+    <ul class="toc">
+      <li><a href="#water-freedom-system">Water Freedom System</a></li>
+      <li><a href="#smartwaterbox">SmartWaterBox</a></li>
+      <li><a href="#energy-revolution-system">Energy Revolution System</a></li>
+      <li><a href="#tedswoodworking">TedsWoodworking</a></li>
+      <li><a href="#the-last-battery">The Last Battery (pending)</a></li>
+    </ul>
+
+    <main id="main">
+      <article class="offer" id="water-freedom-system">
+        <div class="meta">
+          <span class="num">01</span>
+          <span class="pill">Water · digital guide</span>
+        </div>
+        <h2>Water Freedom System</h2>
+        <p>A digital how-to package (PDF and videos, with an optional printed book) on building a homemade atmospheric water generator — a device intended to collect moisture from the air. This is instructional material, not a ready-made appliance. Climate, materials, and construction all affect what you end up with, so treat the vendor’s presentation as a sales page for a guide, not a performance promise.</p>
+        <a class="cta" href="https://hop.clickbank.net/?affiliate=lamperez&amp;vendor=waterfs&amp;tid=lp" rel="sponsored nofollow">View the vendor page</a>
+      </article>
+
+      <article class="offer" id="smartwaterbox">
+        <div class="meta">
+          <span class="num">02</span>
+          <span class="pill">Water · digital guide</span>
+        </div>
+        <h2>SmartWaterBox</h2>
+        <p>A digital guide to a compact, homemade atmospheric water collector. Like the listing above, this is a set of instructions rather than a device shipped to your door. If you are comparing water-from-air projects, review both vendor pages and decide which presentation and format fit what you want to learn.</p>
+        <a class="cta" href="https://hop.clickbank.net/?affiliate=lamperez&amp;vendor=watersb&amp;tid=lp" rel="sponsored nofollow">View the vendor page</a>
+      </article>
+
+      <article class="offer" id="energy-revolution-system">
+        <div class="meta">
+          <span class="num">03</span>
+          <span class="pill">Energy · digital plans</span>
+        </div>
+        <h2>Energy Revolution System</h2>
+        <p>A downloadable DIY guide with assembly notes, diagrams, and a parts list for a small homemade energy project. No hardware is included. This page does not claim “free energy,” lower utility bills, or any specific output. If the topic interests you, read the vendor’s description and refund policy and judge the plans on their own terms.</p>
+        <a class="cta" href="https://hop.clickbank.net/?affiliate=lamperez&amp;vendor=enrev&amp;tid=lp" rel="sponsored nofollow">View the vendor page</a>
+      </article>
+
+      <article class="offer" id="tedswoodworking">
+        <div class="meta">
+          <span class="num">04</span>
+          <span class="pill">Craft · project plans</span>
+        </div>
+        <h2>TedsWoodworking</h2>
+        <p>A digital library of woodworking project plans and diagrams for a home workbench. This is a plans package — not a kit of lumber, tools, or finished furniture. If you already work with wood, or you want structured project diagrams to follow, this is the craft-focused offer on this list.</p>
+        <a class="cta" href="https://hop.clickbank.net/?affiliate=lamperez&amp;vendor=tedsplans&amp;tid=lp" rel="sponsored nofollow">View the vendor page</a>
+      </article>
+
+      <article class="offer pending" id="the-last-battery">
+        <div class="meta">
+          <span class="num">05</span>
+          <span class="pill warn">Battery guide · pending vendor approval</span>
+        </div>
+        <h2>The Last Battery</h2>
+        <p>A digital guide covering techniques for working with used or depleted batteries. I have not been approved to promote this offer yet, so there is no live affiliate link on this page. I will add a link only after the vendor approves the affiliate account. Until then, this is a placeholder, not an invitation to buy through me.</p>
+        <p class="note">No clickable offer link on purpose. Status: waiting on vendor approval for ClickBank account nickname lamperez.</p>
+      </article>
+    </main>
+
+    <footer>
+      <p><strong>Affiliate disclosure (again):</strong> Links on this page — except The Last Battery, which is not linked — are ClickBank affiliate hoplinks for account nickname lamperez. I may earn a commission if you purchase after clicking, at no extra cost to you.</p>
+      <p>Nothing here is a testimonial, an earnings claim, or a guarantee about water quality, energy production, bill savings, or project results. Products are sold by their vendors through ClickBank; questions about delivery, refunds, or content should go to the vendor or to ClickBank support.</p>
+      <p>© 2026 The Off-Grid Workbench. Independent affiliate page.</p>
+    </footer>
+  </div>
+</body>
+</html>
