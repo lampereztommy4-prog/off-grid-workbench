@@ -222,6 +222,58 @@
       font-size: 0.88rem;
       color: #5a5346;
     }
+
+    .giveaway {
+      background: var(--card);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius);
+      padding: 1.4rem 1.35rem 1.5rem;
+      margin: 0 0 2rem;
+    }
+    .giveaway h2 {
+      font-family: Fraunces, Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 0 0 0.5rem;
+      color: var(--forest-deep);
+    }
+    .giveaway .lede {
+      margin: 0 0 1.1rem;
+      max-width: none;
+      color: var(--ink-soft);
+      font-size: 1.02rem;
+    }
+    .giveaway-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.1rem;
+    }
+    @media (min-width: 640px) {
+      .giveaway-grid { grid-template-columns: 1fr 1fr; }
+    }
+    .giveaway-card h3 {
+      font-family: Fraunces, Georgia, serif;
+      font-size: 1.15rem;
+      margin: 0 0 0.35rem;
+      color: var(--forest-deep);
+    }
+    .giveaway-card p {
+      margin: 0 0 0.8rem;
+      color: var(--ink-soft);
+      font-size: 0.98rem;
+    }
+    .giveaway .note {
+      margin: 0.9rem 0 0;
+      font-size: 0.85rem;
+      color: #5a5346;
+    }
+    .giveaway a { color: var(--forest); }
+    .giveaway-repeat {
+      padding: 1.15rem 1.35rem 1.2rem;
+      margin: 2rem 0 0;
+    }
+    .giveaway-repeat .lede { margin: 0; }
     footer {
       margin: 2.4rem 0 0;
       padding: 1.5rem 0 2.6rem;
@@ -232,6 +284,7 @@
     footer p { margin: 0 0 0.7rem; }
     footer a { color: var(--forest); }
   </style>
+  <script>(function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[]).push(arguments);},l=d.createElement(e),l.async=1,l.src=u,n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})(window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');ml('account', '2846154');</script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -249,6 +302,27 @@
       <strong>Affiliate disclosure</strong>
       This page contains ClickBank affiliate links. If you buy through a link here, I may earn a commission at no extra cost to you. I am not the product vendor, and this page is not an official vendor site. Please read each vendor’s sales page, pricing, and refund terms before you purchase. I do not guarantee results, savings, or performance.
     </aside>
+
+    <section class="giveaway" id="free-guides" aria-labelledby="free-guides-title">
+      <h2 id="free-guides-title">Free guides</h2>
+      <p class="lede">A 72-hour water prep checklist, and a 5-minute focus routine. I’ll email the one you ask for. You can unsubscribe at any time. Some later emails may include affiliate links, always labeled.</p>
+
+      <div class="giveaway-grid">
+        <div class="giveaway-card">
+          <h3>Free 72-hour water checklist</h3>
+          <p>How many gallons to count, how to store and date them, and what to do if the taps stop.</p>
+          <div class="ml-embedded" data-form="VuTjQx"></div>
+        </div>
+
+        <div class="giveaway-card">
+          <h3>Free 5-minute focus routine</h3>
+          <p>A short start-up ritual for a work block. A habit, not a guarantee.</p>
+          <div class="ml-embedded" data-form="Fjk2oh"></div>
+        </div>
+      </div>
+
+      <p class="note">I will not add your email to any other list. Confirmation is required before anything is sent.</p>
+    </section>
 
     <ul class="toc">
       <li><a href="#water-freedom-system">Water Freedom System</a></li>
@@ -370,6 +444,11 @@
         <a class="cta" href="https://368d0ikft044cy59ff1n-zw409.hop.clickbank.net" rel="sponsored nofollow noopener" target="_blank">View the vendor page</a>
       </article>
     </main>
+
+    <section class="giveaway giveaway-repeat" aria-labelledby="free-guides-again">
+      <h2 id="free-guides-again">Free guides</h2>
+      <p class="lede">Want the 72-hour water checklist or the 5-minute focus routine? <a href="#free-guides">Sign up above</a> and I’ll email the one you ask for.</p>
+    </section>
 
     <footer>
       <p><strong>Affiliate disclosure (again):</strong> Links on this page are ClickBank affiliate hoplinks for account nickname lamperez. I may earn a commission if you purchase after clicking, at no extra cost to you.</p>
